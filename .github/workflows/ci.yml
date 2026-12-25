@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [wip, dev, main]
+  pull_request:
+    branches: [dev, main]
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Get plugin packages
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/get-plugin-packages.ps1 -Version 1.0.2-alpha -Destination feed -NoPause
+
+      - name: Test
+        run: dotnet test -c Release

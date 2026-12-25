@@ -107,3 +107,8 @@ merged.source.extension.vsixmanifest
 
 .aidevhelpers/user.json
 **/Strings.qps-ploc.resx
+
+# The release feed (filled by scripts/get-plugin-packages.ps1)
+feed/*
+!feed/.gitkeep
+plugin-data/

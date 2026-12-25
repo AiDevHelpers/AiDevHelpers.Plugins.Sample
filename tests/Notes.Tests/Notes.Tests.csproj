@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="AiDevHelpers.Plugins.Loader" />
+    <PackageReference Include="AiDevHelpers.Plugins.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="..\..\src\Notes.Core\Notes.Core.csproj" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="RepoRoot" Value="$(MSBuildThisFileDirectory)..\.." />
+    <AssemblyMetadata Include="PluginOutput" Value="$(MSBuildThisFileDirectory)..\..\src\Notes.Core\bin\$(Configuration)\net10.0" />
+  </ItemGroup>
+</Project>
