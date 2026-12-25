@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="AiDevHelpers.Plugins.Abstractions" />
+    <PackageReference Include="ModelContextProtocol.Core" />
+    <ProjectReference Include="..\Notes.Common\Notes.Common.csproj" />
+  </ItemGroup>
+</Project>

@@ -7,10 +7,13 @@
     <Company>AiDevHelpers</Company>
     <RepositoryUrl>https://github.com/AiDevHelpers/AiDevHelpers.Plugins</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+    <TargetFramework>net10.0</TargetFramework>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
   </PropertyGroup>
 
   <!-- Version comes from version.json via Nerdbank.GitVersioning. -->
   <ItemGroup>
-    <PackageReference Include="Nerdbank.GitVersioning" Version="3.10.94" PrivateAssets="all" />
+    <PackageReference Include="Nerdbank.GitVersioning" PrivateAssets="all" />
   </ItemGroup>
 </Project>
