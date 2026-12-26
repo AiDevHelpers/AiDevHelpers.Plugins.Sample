@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="AiDevHelpers.Plugins.Abstractions" />
+    <PackageReference Include="ModelContextProtocol.Core" />
+    <!-- The provider ships the contract; a consumer only compiles against it. -->
+    <ProjectReference Include="..\Notes.Contracts\Notes.Contracts.csproj" Private="false" />
+    <ProjectReference Include="..\NotesReport.Common\NotesReport.Common.csproj" />
+  </ItemGroup>
+</Project>

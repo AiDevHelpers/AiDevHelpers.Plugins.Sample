@@ -16,6 +16,21 @@ public sealed class FileNoteStore(string folder) : INoteStore
         }
     }
 
+    public int Delete(IReadOnlyList<string> texts)
+    {
+        lock (gate)
+        {
+            var notes = All();
+            var kept = notes.Where(n => !texts.Contains(n)).ToList();
+            if (kept.Count < notes.Count)
+            {
+                File.WriteAllLines(path, kept);
+            }
+
+            return notes.Count - kept.Count;
+        }
+    }
+
     public void Add(string text)
     {
         lock (gate)

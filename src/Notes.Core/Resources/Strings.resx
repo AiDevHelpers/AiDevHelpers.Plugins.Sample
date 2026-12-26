@@ -7,4 +7,6 @@
   <data name="Plugin_Name"><value>Notes</value></data>
   <data name="EmptyNote"><value>A note cannot be empty.</value></data>
   <data name="NoteSaved"><value>Note saved.</value></data>
+  <data name="NoteDeleted"><value>Note deleted.</value></data>
+  <data name="NoSuchNote"><value>There is no such note.</value></data>
 </root>

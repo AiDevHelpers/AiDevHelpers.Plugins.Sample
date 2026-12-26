@@ -1,16 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Plugin xmlns="urn:aidevhelpers:plugin:1" SchemaVersion="1" Id="aidevhelpers.notes" Name="Notes" DisplayNameKey="Plugin_Name"
-        Version="1.0.0" ApiVersion="1" Type="Other" IsIdeBased="false">
+<Plugin xmlns="urn:aidevhelpers:plugin:1" SchemaVersion="2" Id="aidevhelpers.notes" Name="Notes" DisplayNameKey="Plugin_Name"
+        Version="1.1.0" ApiVersion="1" Type="Other" IsIdeBased="false">
   <SupportedIdes />
   <Assemblies>
     <Common File="Notes.Common.dll" Sha256="" />
     <Core File="Notes.Core.dll" Sha256="" />
+    <Contract File="Notes.Contracts.dll" Sha256="" />
   </Assemblies>
   <Tools>
     <Tool Name="notes_list" />
     <Tool Name="notes_add" />
+    <Tool Name="notes_delete" />
   </Tools>
   <DataEntries>
     <Entry Name="notes" Kind="State" Rebuild="CreateEmpty" />
   </DataEntries>
+  <Provides>
+    <Contract Id="aidevhelpers.notes" Version="1.0" Assembly="Notes.Contracts.dll" />
+  </Provides>
 </Plugin>

@@ -6,4 +6,6 @@ public interface INoteStore
     IReadOnlyList<string> All();
 
     void Add(string text);
+
+    int Delete(IReadOnlyList<string> texts);
 }

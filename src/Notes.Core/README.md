@@ -1,11 +1,14 @@
 # Notes plugin
 
-Keeps short notes. Two tools:
+Keeps short notes. Three tools:
 
 | Tool | Danger | What it does |
 |---|---|---|
 | `notes_list` | Safe | Lists the saved notes, oldest first. |
 | `notes_add` | Dangerous, Low | Saves a note. |
+| `notes_delete` | Dangerous, High | Deletes the notes that equal the text. |
+
+Other plugins can list and delete notes through the contract `aidevhelpers.notes` 1.0, under the same policy and approvals.
 
 ## Install
 

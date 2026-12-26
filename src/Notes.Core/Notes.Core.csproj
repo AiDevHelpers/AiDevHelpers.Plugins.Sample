@@ -3,5 +3,6 @@
     <PackageReference Include="AiDevHelpers.Plugins.Abstractions" />
     <PackageReference Include="ModelContextProtocol.Core" />
     <ProjectReference Include="..\Notes.Common\Notes.Common.csproj" />
+    <ProjectReference Include="..\Notes.Contracts\Notes.Contracts.csproj" />
   </ItemGroup>
 </Project>

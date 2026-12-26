@@ -3,9 +3,9 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="AiDevHelpers.Plugins.Abstractions" Version="1.0.2-alpha" />
-    <PackageVersion Include="AiDevHelpers.Plugins.Loader" Version="1.0.2-alpha" />
-    <PackageVersion Include="AiDevHelpers.Plugins.Testing" Version="1.0.2-alpha" />
+    <PackageVersion Include="AiDevHelpers.Plugins.Abstractions" Version="1.0.25-alpha-ge53d7fcd99" />
+    <PackageVersion Include="AiDevHelpers.Plugins.Loader" Version="1.0.25-alpha-ge53d7fcd99" />
+    <PackageVersion Include="AiDevHelpers.Plugins.Testing" Version="1.0.25-alpha-ge53d7fcd99" />
     <PackageVersion Include="ModelContextProtocol.Core" Version="2.4.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="Nerdbank.GitVersioning" Version="3.10.94" />
