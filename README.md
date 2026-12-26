@@ -1,5 +1,7 @@
 # AiDevHelpers.Plugins.Sample
 
+Two plugins: `Notes` (provides the contract `aidevhelpers.notes`) and `NotesReport` (consumes it).
+
 Provider sample: the Notes plugin, built against the released AiDevHelpers.Plugins packages. The consumer sample waits for contracts.
 
 ## Layout

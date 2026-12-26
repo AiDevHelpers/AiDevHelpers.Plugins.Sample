@@ -2,4 +2,9 @@
   <Project Path="src/Notes.Common/Notes.Common.csproj" />
   <Project Path="src/Notes.Core/Notes.Core.csproj" />
   <Project Path="tests/Notes.Tests/Notes.Tests.csproj" />
+  <Project Path="src/Notes.Contracts/Notes.Contracts.csproj" />
+  <Project Path="src/NotesReport.Common/NotesReport.Common.csproj" />
+  <Project Path="src/NotesReport.Core/NotesReport.Core.csproj" />
+  <Project Path="tests/NotesReport.Tests/NotesReport.Tests.csproj" />
+  <Project Path="tests/Packaging.Tests/Packaging.Tests.csproj" />
 </Solution>

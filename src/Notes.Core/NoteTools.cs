@@ -14,6 +14,12 @@ public sealed class NoteTools(INoteStore store)
     [SafeTool]
     public string List() => string.Join('\n', store.All());
 
+    [McpServerTool(Name = "notes_delete")]
+    [Description("Deletes the notes that equal the text.")]
+    [DangerousTool(DangerLevel.High)]
+    public string Delete([Description("The note.")] string text) =>
+        store.Delete([text]) > 0 ? Strings.Get("NoteDeleted") : throw new McpException(Strings.Get("NoSuchNote"));
+
     [McpServerTool(Name = "notes_add")]
     [Description("Saves a note.")]
     [DangerousTool(DangerLevel.Low)]

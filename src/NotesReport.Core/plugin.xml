@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Plugin xmlns="urn:aidevhelpers:plugin:1" SchemaVersion="2" Id="aidevhelpers.notesreport" Name="NotesReport" DisplayNameKey="Plugin_Name"
+        Version="1.0.0" ApiVersion="1" Type="Other" IsIdeBased="false">
+  <SupportedIdes />
+  <Assemblies>
+    <Common File="NotesReport.Common.dll" Sha256="" />
+    <Core File="NotesReport.Core.dll" Sha256="" />
+  </Assemblies>
+  <Tools>
+    <Tool Name="notes_report" />
+    <Tool Name="notes_report_clear" />
+  </Tools>
+  <DataEntries />
+  <Requires>
+    <Contract Id="aidevhelpers.notes" Range="1.0" MaxLevel="High" />
+  </Requires>
+</Plugin>
