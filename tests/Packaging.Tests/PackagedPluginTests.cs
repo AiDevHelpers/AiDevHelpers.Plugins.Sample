@@ -3,7 +3,6 @@ using System.IO.Compression;
 using System.Reflection;
 using AiDevHelpers.Plugins;
 using AiDevHelpers.Plugins.Loader;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Packaging.Tests;
@@ -31,7 +30,7 @@ public sealed class PackagedPluginTests
                 safeMode: false,
                 new AlwaysTrusted(),
                 new AlwaysRequest(),
-                new PluginLoadOptions(Path.Combine(temp, "data"), _ => new ConfigurationBuilder().Build(), NullLoggerFactory.Instance));
+                new PluginLoadOptions(Path.Combine(temp, "data"), NullLoggerFactory.Instance));
 
             Assert.Empty(report.Skipped);
             Assert.Equal(["aidevhelpers.notes", "aidevhelpers.notesreport"], report.Loaded.Select(p => p.Info.Id));

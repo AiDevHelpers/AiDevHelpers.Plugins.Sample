@@ -5,7 +5,7 @@ using Notes.Contracts;
 namespace Notes.Core;
 
 /// <summary>The entry point. The host creates it, reads <see cref="Info"/> and calls <see cref="Setup"/> once.</summary>
-public sealed class NotesPlugin : IMcpPlugin, IToolProvider
+public sealed class NotesPlugin : IMcpPlugin, IToolProvider, AiDevHelpers.Plugins.Settings.ISettingsContributor
 {
     public PluginInfo Info { get; } = new("aidevhelpers.notes", "Notes", new Version(1, 1, 0), "Keeps short notes.", PluginApiVersion.Current);
 
@@ -17,6 +17,8 @@ public sealed class NotesPlugin : IMcpPlugin, IToolProvider
         context.AddToolType(typeof(NoteTools));
         context.ProvideContract<INotesContract, NotesContract>();
     }
+
+    public IReadOnlyList<AiDevHelpers.Plugins.Settings.PageDescriptor> GetPages() => [];
 
     // The category of a plugin's tool is its id: that is the name the person's policy entry uses.
     public IReadOnlyList<ToolDescriptor> GetTools() =>
