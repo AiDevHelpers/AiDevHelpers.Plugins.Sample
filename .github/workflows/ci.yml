@@ -22,7 +22,9 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./scripts/get-plugin-packages.ps1 -Version 1.0.2-alpha -Destination feed -NoPause
+        run: |
+          $version = ([xml](Get-Content Directory.Packages.props -Raw)).Project.PropertyGroup.AiDevHelpersPluginsVersion.'#text'
+          ./scripts/get-plugin-packages.ps1 -Version $version -Destination feed -NoPause
 
       - name: Test
         run: dotnet test -c Release

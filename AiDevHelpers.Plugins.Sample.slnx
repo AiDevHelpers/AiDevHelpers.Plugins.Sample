@@ -7,4 +7,10 @@
   <Project Path="src/NotesReport.Core/NotesReport.Core.csproj" />
   <Project Path="tests/NotesReport.Tests/NotesReport.Tests.csproj" />
   <Project Path="tests/Packaging.Tests/Packaging.Tests.csproj" />
+  <Project Path="src/Cookbook.Common/Cookbook.Common.csproj" />
+  <Project Path="src/Cookbook.Core/Cookbook.Core.csproj" />
+  <Project Path="tests/Cookbook.Tests/Cookbook.Tests.csproj" />
+  <Project Path="tests/Cookbook.Smoke/Cookbook.Smoke.csproj" />
+  <Project Path="tests/Notes.Smoke/Notes.Smoke.csproj" />
+  <Project Path="tests/NotesReport.Smoke/NotesReport.Smoke.csproj" />
 </Solution>
