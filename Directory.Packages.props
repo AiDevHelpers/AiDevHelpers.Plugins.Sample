@@ -2,7 +2,7 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <!-- Local prerelease until a release holds contracts. -->
-    <AiDevHelpersPluginsVersion Condition="'$(AiDevHelpersPluginsVersion)' == ''">1.0.34-alpha-ga8628ec7a7</AiDevHelpersPluginsVersion>
+    <AiDevHelpersPluginsVersion Condition="'$(AiDevHelpersPluginsVersion)' == ''">1.0.35-alpha-g323e1cd348</AiDevHelpersPluginsVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="AiDevHelpers.Plugins.Abstractions" Version="$(AiDevHelpersPluginsVersion)" />
