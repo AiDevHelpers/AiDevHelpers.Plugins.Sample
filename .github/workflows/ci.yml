@@ -1,0 +1,14 @@
+name: CI
+
+on:
+  push:
+    branches: [wip, dev, main]
+  pull_request:
+    branches: [dev, main]
+
+# The released workflow, as a third party calls it: it gets the packages, builds, tests, validates and runs plugins dev.
+jobs:
+  ci:
+    uses: AiDevHelpers/AiDevHelpers.Plugins/.github/workflows/build-test-pack.yml@v1.1.1-alpha
+    with:
+      plugins-version: 1.1.1-alpha

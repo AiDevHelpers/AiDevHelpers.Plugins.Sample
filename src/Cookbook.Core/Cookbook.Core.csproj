@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PluginCommonAssembly>Cookbook.Common.dll</PluginCommonAssembly>
+    <PluginVersion>1.0.0</PluginVersion>
+    <PluginPackageDir>$(MSBuildThisFileDirectory)..\..\artifacts</PluginPackageDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AiDevHelpers.Plugins.Abstractions" />
+    <PackageReference Include="AiDevHelpers.Plugins.Sdk" PrivateAssets="all" />
+    <PackageReference Include="ModelContextProtocol.Core" />
+    <ProjectReference Include="..\Cookbook.Common\Cookbook.Common.csproj" />
+  </ItemGroup>
+</Project>

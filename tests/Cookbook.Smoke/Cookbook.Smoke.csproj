@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Run by `plugins dev`. It calls tools by name and must not reference the plugin. -->
+  <PropertyGroup>
+    <IsTestProject>false</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AiDevHelpers.Plugins.Testing" />
+  </ItemGroup>
+</Project>

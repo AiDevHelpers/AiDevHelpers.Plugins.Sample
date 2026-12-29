@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="AiDevHelpers.Plugins.Loader" />
+    <PackageReference Include="AiDevHelpers.Plugins.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="..\..\src\Cookbook.Core\Cookbook.Core.csproj" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="Manifest" Value="$(MSBuildThisFileDirectory)..\..\src\Cookbook.Core\obj\$(Configuration)\net10.0\plugin\Cookbook\plugin.xml" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- The one place the version is set, with .github/workflows/ci.yml, which a test holds to it. -->
+    <AiDevHelpersPluginsVersion Condition="'$(AiDevHelpersPluginsVersion)' == ''">1.1.1-alpha</AiDevHelpersPluginsVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="AiDevHelpers.Plugins.Abstractions" Version="$(AiDevHelpersPluginsVersion)" />
+    <PackageVersion Include="AiDevHelpers.Plugins.Loader" Version="$(AiDevHelpersPluginsVersion)" />
+    <PackageVersion Include="AiDevHelpers.Plugins.Sdk" Version="$(AiDevHelpersPluginsVersion)" />
+    <PackageVersion Include="AiDevHelpers.Plugins.Testing" Version="$(AiDevHelpersPluginsVersion)" />
+    <PackageVersion Include="ModelContextProtocol.Core" Version="2.4.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Nerdbank.GitVersioning" Version="3.10.94" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+  </ItemGroup>
+</Project>
