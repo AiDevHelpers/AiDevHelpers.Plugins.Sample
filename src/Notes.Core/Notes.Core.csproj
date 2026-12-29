@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PluginCommonAssembly>Notes.Common.dll</PluginCommonAssembly>
+    <PluginVersion>1.1.0</PluginVersion>
+    <PluginPackageDir>$(MSBuildThisFileDirectory)..\..\artifacts</PluginPackageDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AiDevHelpers.Plugins.Abstractions" />
+    <PackageReference Include="AiDevHelpers.Plugins.Sdk" PrivateAssets="all" />
+    <PluginContractAssembly Include="Notes.Contracts.dll" />
+    <PackageReference Include="ModelContextProtocol.Core" />
+    <ProjectReference Include="..\Notes.Common\Notes.Common.csproj" />
+    <ProjectReference Include="..\Notes.Contracts\Notes.Contracts.csproj" />
+  </ItemGroup>
+</Project>
