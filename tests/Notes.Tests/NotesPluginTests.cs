@@ -11,7 +11,7 @@ public sealed class NotesPluginTests
     private static string Metadata(string key) => typeof(NotesPluginTests).Assembly
         .GetCustomAttributes<AssemblyMetadataAttribute>().Single(a => a.Key == key).Value!;
 
-    private static string Manifest => Path.Combine(Metadata("RepoRoot"), "src", "Notes.Core", "plugin.xml");
+    private static string Manifest => Path.Combine(Metadata("RepoRoot"), "src", "Notes.Core", "obj", Metadata("Configuration"), "net10.0", "plugin", "Notes", "plugin.xml");
 
     private static string Text(CallToolResult result) => string.Concat(result.Content.OfType<TextContentBlock>().Select(c => c.Text));
 

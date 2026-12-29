@@ -7,9 +7,9 @@ Provider sample: the Notes plugin, built against the released AiDevHelpers.Plugi
 ## Layout
 
 - `src/Notes.Common`: the `INoteStore` contract.
-- `src/Notes.Core`: the plugin. `plugin.xml` is the manifest; `README.md` and `CHANGELOG.md` ship in the zip.
+- `src/Notes.Core`: the plugin. Its attributes are the source of `plugin.xml`; `README.md` and `CHANGELOG.md` ship in the zip.
 - `tests/Notes.Tests`: tests (xunit, AiDevHelpers.Plugins.Testing).
-- `scripts`: `get-plugin-packages.ps1` and `pack-plugin.ps1`.
+- `scripts`: `get-plugin-packages.ps1`.
 - `feed`: local NuGet feed of the released packages.
 
 ## Build
@@ -17,10 +17,9 @@ Provider sample: the Notes plugin, built against the released AiDevHelpers.Plugi
 ```
 pwsh scripts/get-plugin-packages.ps1 -Version 1.0.2-alpha -Destination feed
 dotnet test
-pwsh scripts/pack-plugin.ps1 -PluginFolder src/Notes.Core -BuildOutput src/Notes.Core/bin/Release/net10.0 -Version 1.0.0 -OutputDir out
 ```
 
-`-Version` takes digits and dots only. The pack script writes the version and each assembly's SHA-256 into `plugin.xml`.
+Building stages each plugin, with a generated `plugin.xml`, under its `obj` folder and writes `artifacts/<Name>-<version>.zip` (`PluginVersion` in the project). The `AiDevHelpers.Plugins.Sdk` package does both.
 
 ## Rules
 
@@ -36,7 +35,7 @@ A host skips a plugin that breaks any of these:
 - Manifest `<Tool>` names equal the `GetTools` names and the `[McpServerTool]` names (`notes_list`, `notes_add`).
 - Each tool's category is the plugin id (`aidevhelpers.notes`).
 - No DLL is in the folder unless it is listed in `plugin.xml` (host-provided DLLs excepted).
-- `Sha256` values come from the pack script. Do not edit them by hand.
+- `plugin.xml` is generated. Do not write or edit one by hand.
 - `README.md` is present.
 - Only the neutral resx (`Strings.resx`) is used. Translations are not loaded.
 

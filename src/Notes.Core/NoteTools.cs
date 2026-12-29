@@ -7,6 +7,7 @@ using Notes.Common;
 namespace Notes.Core;
 
 /// <summary>The plugin's tools. Every tool says whether it is safe or dangerous.</summary>
+[McpServerToolType]
 public sealed class NoteTools(INoteStore store)
 {
     [McpServerTool(Name = "notes_list")]

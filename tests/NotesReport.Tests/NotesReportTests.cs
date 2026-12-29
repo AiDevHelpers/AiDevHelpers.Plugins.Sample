@@ -14,7 +14,7 @@ public sealed class NotesReportTests
 
     private static string Project(string name) => Path.Combine(Metadata("RepoRoot"), "src", name);
 
-    private static string Manifest => Path.Combine(Project("NotesReport.Core"), "plugin.xml");
+    private static string Manifest => Path.Combine(Project("NotesReport.Core"), "obj", Metadata("Configuration"), "net10.0", "plugin", "NotesReport", "plugin.xml");
 
     private static string Text(CallToolResult result) => string.Concat(result.Content.OfType<TextContentBlock>().Select(c => c.Text));
 

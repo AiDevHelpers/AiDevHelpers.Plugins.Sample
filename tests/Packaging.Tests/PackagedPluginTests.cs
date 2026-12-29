@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.IO.Compression;
 using System.Reflection;
 using AiDevHelpers.Plugins;
@@ -12,8 +11,6 @@ public sealed class PackagedPluginTests
     private static string Metadata(string key) => typeof(PackagedPluginTests).Assembly
         .GetCustomAttributes<AssemblyMetadataAttribute>().Single(a => a.Key == key).Value!;
 
-    private static string Project(string name) => Path.Combine(Metadata("RepoRoot"), "src", name);
-
     [Fact]
     public void BothPackagedZipsLoadWithTheProviderFirst()
     {
@@ -21,8 +18,8 @@ public sealed class PackagedPluginTests
         try
         {
             var root = Path.Combine(temp, "plugins");
-            Pack(temp, root, "Notes.Core", "Notes", "1.1.0");
-            Pack(temp, root, "NotesReport.Core", "NotesReport", "1.0.0");
+            Unpack(root, "Notes", "1.1.0");
+            Unpack(root, "NotesReport", "1.0.0");
             Assert.False(File.Exists(Path.Combine(root, "NotesReport", "Notes.Contracts.dll")));
 
             using var report = PluginHost.LoadAll(
@@ -48,26 +45,9 @@ public sealed class PackagedPluginTests
         }
     }
 
-    private static void Pack(string temp, string root, string project, string name, string version)
-    {
-        var run = new ProcessStartInfo("pwsh") { RedirectStandardOutput = true };
-        foreach (var argument in new[]
-        {
-            "-NoProfile", "-File", Path.Combine(Metadata("RepoRoot"), "scripts", "pack-plugin.ps1"),
-            "-PluginFolder", Project(project),
-            "-BuildOutput", Path.Combine(Project(project), "bin", Metadata("Configuration"), "net10.0"),
-            "-Version", version, "-OutputDir", temp, "-NoPause",
-        })
-        {
-            run.ArgumentList.Add(argument);
-        }
-
-        using var process = Process.Start(run)!;
-        var output = process.StandardOutput.ReadToEnd();
-        process.WaitForExit();
-        Assert.True(process.ExitCode == 0, output);
-        ZipFile.ExtractToDirectory(Path.Combine(temp, $"{name}-{version}.zip"), Path.Combine(root, name));
-    }
+    // Building a plugin project writes its zip to the artifacts folder.
+    private static void Unpack(string root, string name, string version) =>
+        ZipFile.ExtractToDirectory(Path.Combine(Metadata("RepoRoot"), "artifacts", $"{name}-{version}.zip"), Path.Combine(root, name));
 
     private sealed class AlwaysTrusted : IPluginTrustStore
     {

@@ -10,6 +10,7 @@
   </ItemGroup>
   <ItemGroup>
     <AssemblyMetadata Include="RepoRoot" Value="$(MSBuildThisFileDirectory)..\.." />
+    <AssemblyMetadata Include="Configuration" Value="$(Configuration)" />
     <AssemblyMetadata Include="PluginOutput" Value="$(MSBuildThisFileDirectory)..\..\src\Notes.Core\bin\$(Configuration)\net10.0" />
   </ItemGroup>
 </Project>

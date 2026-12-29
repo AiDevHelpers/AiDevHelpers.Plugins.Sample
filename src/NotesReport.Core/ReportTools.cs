@@ -7,6 +7,7 @@ using NotesReport.Common;
 
 namespace NotesReport.Core;
 
+[McpServerToolType]
 public sealed class ReportTools(INotesContract notes, IContractApprovals approvals)
 {
     [McpServerTool(Name = "notes_report")]
