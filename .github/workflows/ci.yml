@@ -6,25 +6,9 @@ on:
   pull_request:
     branches: [dev, main]
 
+# The released workflow, as a third party calls it: it gets the packages, builds, tests, validates and runs plugins dev.
 jobs:
-  test:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 10.0.x
-
-      - name: Get plugin packages
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $version = ([xml](Get-Content Directory.Packages.props -Raw)).Project.PropertyGroup.AiDevHelpersPluginsVersion.'#text'
-          ./scripts/get-plugin-packages.ps1 -Version $version -Destination feed -NoPause
-
-      - name: Test
-        run: dotnet test -c Release
+  ci:
+    uses: AiDevHelpers/AiDevHelpers.Plugins/.github/workflows/build-test-pack.yml@v1.1.1-alpha
+    with:
+      plugins-version: 1.1.1-alpha

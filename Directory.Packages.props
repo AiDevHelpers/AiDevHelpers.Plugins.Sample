@@ -1,8 +1,8 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <!-- Local prerelease until a release holds contracts. -->
-    <AiDevHelpersPluginsVersion Condition="'$(AiDevHelpersPluginsVersion)' == ''">1.0.35-alpha-g323e1cd348</AiDevHelpersPluginsVersion>
+    <!-- The one place the version is set, with .github/workflows/ci.yml, which a test holds to it. -->
+    <AiDevHelpersPluginsVersion Condition="'$(AiDevHelpersPluginsVersion)' == ''">1.1.1-alpha</AiDevHelpersPluginsVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="AiDevHelpers.Plugins.Abstractions" Version="$(AiDevHelpersPluginsVersion)" />
