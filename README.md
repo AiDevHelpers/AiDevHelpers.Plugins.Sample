@@ -1,8 +1,8 @@
 # AiDevHelpers.Plugins.Sample
 
-Two plugins: `Notes` (provides the contract `aidevhelpers.notes`) and `NotesReport` (consumes it).
+Three plugins: `Notes` (provides the contract `aidevhelpers.notes`), `NotesReport` (consumes it) and `Cookbook` (hosted service, secret setting, settings page).
 
-Provider sample: the Notes plugin, built against the released AiDevHelpers.Plugins packages. The consumer sample waits for contracts.
+All are built against the released AiDevHelpers.Plugins packages.
 
 ## Layout
 
@@ -15,7 +15,7 @@ Provider sample: the Notes plugin, built against the released AiDevHelpers.Plugi
 ## Build
 
 ```
-pwsh scripts/get-plugin-packages.ps1 -Version 1.0.2-alpha -Destination feed
+pwsh scripts/get-plugin-packages.ps1 -Version <AiDevHelpersPluginsVersion in Directory.Packages.props> -Destination feed
 dotnet test
 ```
 
